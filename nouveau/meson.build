@@ -28,7 +28,7 @@ libdrm_nouveau = library(
   link_with : libdrm,
   dependencies : [dep_threads, dep_atomic_ops],
   version : '2.0.0',
-  install : true,
+  install : false,
 )
 
 ext_libdrm_nouveau = declare_dependency(

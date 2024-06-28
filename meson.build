@@ -312,7 +312,7 @@ else
   libdrm_kw = {'version' : '2.4.0'}
 endif
 
-libdrm = library(
+libdrm = shared_library(
   'drm',
   libdrm_files,
   c_args : libdrm_c_args,
@@ -321,6 +321,7 @@ libdrm = library(
   install : true,
   kwargs : libdrm_kw,
   gnu_symbol_visibility : 'hidden',
+  install_dir : '/usr/qvp/lib64'
 )
 
 test(
@@ -331,6 +332,7 @@ test(
     '--symbols-file', files('core-symbols.txt'),
     '--nm', prog_nm.path(),
   ],
+  install_dir : '/usr/qvp/bin'
 )
 
 ext_libdrm = declare_dependency(
@@ -342,7 +344,7 @@ if meson.version().version_compare('>= 0.54.0')
   meson.override_dependency('libdrm', ext_libdrm)
 endif
 
-install_headers('libsync.h', 'xf86drm.h', 'xf86drmMode.h')
+install_headers('libsync.h', 'xf86drm.h', 'xf86drmMode.h', 'libdrm_lists.h')
 install_headers(
   'include/drm/drm.h', 'include/drm/drm_fourcc.h', 'include/drm/drm_mode.h',
   'include/drm/drm_sarea.h', 'include/drm/i915_drm.h',
@@ -362,7 +364,9 @@ endif
 pkg.generate(
   libdrm,
   name : 'libdrm',
+  libraries : libdrm,
   subdirs : ['.', 'libdrm'],
+  version : meson.project_version(),
   description : 'Userspace interface to kernel DRM services',
 )
 

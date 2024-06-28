@@ -47,7 +47,7 @@ libdrm_freedreno = library(
   dependencies : [dep_valgrind, dep_pthread_stubs, dep_rt, dep_atomic_ops],
   link_with : libdrm,
   version : '1.0.0',
-  install : true,
+  install : false,
 )
 
 ext_libdrm_freedreno = declare_dependency(

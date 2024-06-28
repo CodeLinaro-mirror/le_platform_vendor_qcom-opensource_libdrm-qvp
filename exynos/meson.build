@@ -27,7 +27,7 @@ libdrm_exynos = library(
   link_with : libdrm,
   dependencies : [dep_pthread_stubs],
   version : '1.0.0',
-  install : true,
+  install : false,
 )
 
 install_headers('exynos_drmif.h', subdir : 'libdrm')

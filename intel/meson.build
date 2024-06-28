@@ -33,7 +33,7 @@ libdrm_intel = library(
   c_args : libdrm_c_args,
   gnu_symbol_visibility : 'hidden',
   version : '1.0.0',
-  install : true,
+  install : false,
 )
 
 ext_libdrm_intel = declare_dependency(

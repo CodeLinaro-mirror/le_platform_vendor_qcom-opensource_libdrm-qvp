@@ -27,7 +27,7 @@ libdrm_omap = library(
   link_with : libdrm,
   dependencies : [dep_pthread_stubs, dep_atomic_ops],
   version : '1.0.0',
-  install : true,
+  install : false,
 )
 
 ext_libdrm_omap = declare_dependency(

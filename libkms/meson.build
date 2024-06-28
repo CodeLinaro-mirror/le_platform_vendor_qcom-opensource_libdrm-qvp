@@ -48,7 +48,7 @@ libkms = library(
   include_directories : libkms_include,
   link_with : libdrm,
   version : '1.0.0',
-  install : true,
+  install : false,
 )
 
 ext_libkms = declare_dependency(
